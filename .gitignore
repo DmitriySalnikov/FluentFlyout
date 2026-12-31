@@ -369,3 +369,6 @@ FodyWeavers.xsd
 .vscode/
 
 Website/tailwindcss.exe
+
+# TestPlayers: generated fixture icons
+TestPlayers/icons/
