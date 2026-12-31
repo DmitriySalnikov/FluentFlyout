@@ -15,7 +15,6 @@ if errorlevel 1 (
     call :makeicon NightFMPlayer    "#009688" "N"
     call :makeicon WaveTube         "#FF9800" "W"
     call :makeicon SoundWaveStudio  "#9C27B0" "S"
-    call :makeicon SoundWaveUpdater "#607D8B" "U"
     call :makeicon AudioFan         "#8BC34A" "F"
     call :makeicon AudioFanPro      "#00BCD4" "P"
     call :makeicon StreamBox        "#795548" "X"
@@ -26,7 +25,7 @@ if errorlevel 1 (
 )
 
 REM --- build fixtures (AnyCPU) and Verify (x64, references FluentFlyout) ---
-for %%p in (AuroraMusic BeatBox NightFMPlayer WaveTube SoundWaveStudio SoundWaveUpdater AudioFan AudioFanPro StreamBox BrandCoreHost BrandCoreMusic) do (
+for %%p in (AuroraMusic BeatBox NightFMPlayer WaveTube SoundWaveStudio AudioFan AudioFanPro StreamBox BrandCoreHost BrandCoreMusic PwaWaveBrowser PwaWaveRadio) do (
     echo building %%p ...
     dotnet build "%%p\%%p.csproj" -c Release -v q --nologo || exit /b 1
 )

@@ -17,15 +17,15 @@ if errorlevel 1 (
 
 REM count running fixture families; a partial set gets a clean relaunch
 set "N=0"
-for %%p in (AuroraMusic BeatBox NightFMPlayer WaveTube SoundWaveStudio SoundWaveUpdater AudioFan AudioFanPro StreamBox BrandCoreHost BrandCoreMusic) do (
+for %%p in (AuroraMusic BeatBox NightFMPlayer WaveTube SoundWaveStudio AudioFan AudioFanPro StreamBox BrandCoreHost BrandCoreMusic PwaWaveRadio firefox) do (
     tasklist /FI "IMAGENAME eq %%p.exe" /NH 2>nul | find "%%p.exe" >nul && set /a N+=1
 )
-if not !N! EQU 11 (
-    echo fixtures running: !N!/11 - relaunching all
+if not !N! EQU 12 (
+    echo fixtures running: !N!/12 - relaunching all
     cmd /c stop_all.bat
     call launch_fixtures.bat
 ) else (
-    echo fixtures running: !N!/11
+    echo fixtures running: !N!/12
 )
 
 set "VERIFY_EXE="

@@ -12,7 +12,6 @@ internal static class Program
         ("NightFMPlayer", "NightFM.Radio", ""),
         ("WaveTube", "WaveTube._crx_mnoipkjhgfdsaqwertyuiop1234567", ""),
         ("SoundWaveStudio", "SoundWave.Studio", ""),
-        ("SoundWaveUpdater", "SoundWave.Updater", ""),
         ("AudioFan", "AudioFan.Music", ""),
         ("AudioFanPro", "AudioFanPro.Music", ""),
         // PWA pattern: one host exe, two ids; the shortcut passes the id as an arg

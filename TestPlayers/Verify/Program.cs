@@ -25,6 +25,8 @@ internal static class Program
         ("StreamBox.Live", "StreamBox Browser"),
         ("BrandCore._crx_fixture01", "BrandCore Browser"),
         ("BrandCoreMusic.Player", "BrandCore Music"),
+        ("PwaWave._crx_fixture01", "PwaWave Browser"),
+        ("PwaWaveRadio.Player", "PwaWave Radio"),
     ];
 
     [STAThread]

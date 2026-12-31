@@ -6,14 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Platforms>AnyCPU;x64</Platforms>
     <UseWPF>true</UseWPF>
-    <AssemblyName>SoundWaveUpdater</AssemblyName>
-    <AumidFolder>SoundWave.Updater</AumidFolder>
+    <AssemblyName>firefox</AssemblyName>
+    <AumidFolder>PwaWaveBrowserHost</AumidFolder>
     <OutputPath>bin\$(Configuration)\$(TargetFramework)\$(AumidFolder)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <Description>SoundWave Updater</Description>
-    <AssemblyTitle>SoundWave Updater</AssemblyTitle>
-    <Product>SoundWave Updater</Product>
-    <ApplicationIcon Condition="Exists('..\icons\SoundWaveUpdater.ico')">..\icons\SoundWaveUpdater.ico</ApplicationIcon>
+    <Description>PwaWave Browser</Description>
+    <AssemblyTitle>PwaWave Browser</AssemblyTitle>
+    <Product>PwaWave Browser</Product>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />

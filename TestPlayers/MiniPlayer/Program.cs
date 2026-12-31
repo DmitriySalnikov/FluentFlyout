@@ -21,6 +21,8 @@ internal static class Program
     private static int _track = 1;
     private static int _set = 1; // track set: 2 -> "Track 4-6", for second-instance scenarios
     private static bool _silent;
+    private static bool _paused; // session exists, no active audio (paused state)
+    private static int _exitAfter; // seconds; 0 = never
     private static MediaPlayer? _player;
 
     // MSDN says user32, current builds export it from shell32; try both
@@ -52,6 +54,8 @@ internal static class Program
             else if (arg == "--silent") _silent = true;
             else if (arg == "--hidden") { } // handled after AUMID is set
             else if (arg == "--set" && i + 1 < args.Length && int.TryParse(args[++i], out int set)) _set = set;
+            else if (arg == "--paused") _paused = true;
+            else if (arg == "--exit-after" && i + 1 < args.Length && int.TryParse(args[++i], out int sec)) _exitAfter = sec;
             else if (!arg.StartsWith("--")) _aumid = arg;
         }
 
@@ -63,12 +67,21 @@ internal static class Program
         // completion callbacks need; a bare STA console thread has none
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
 
+        if (_exitAfter > 0)
+        {
+            var exitTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(_exitAfter) };
+            exitTimer.Tick += (_, _) => app.Shutdown();
+            exitTimer.Start();
+        }
+
         if (!_silent)
         {
             _player = new MediaPlayer { Volume = 0.01 };
             _player.IsLoopingEnabled = true;
             _player.MediaFailed += (_, _) => Console.WriteLine("[fixture] MediaFailed");
             PlayTrack(_track);
+            // paused keeps the SMTC session but no active audio session
+            if (_paused) _player.Pause();
         }
 
         if (!headless)
